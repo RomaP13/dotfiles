@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+cat <<EOF | kickoff --from-stdin
+󰌾 Lock = swaylock
+󰤄 Suspend = systemctl suspend
+󰜉 Reboot = systemctl reboot
+󰐥 Shutdown = systemctl poweroff
+󰍃 Logout = swaymsg exit
+EOF
