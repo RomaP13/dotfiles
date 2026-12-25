@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+DEVICE="alsa_output.pci-0000_01_00.1.hdmi-stereo.monitor"
+
+if ! command -v songrec &> /dev/null; then
+  notify-send -t 3000 "SongRec" "Songrec is not installed"
+fi
+
+notify-send -t 3000 "SongRec" "Identifying..."
+
+RESULT=$(songrec recognize --audio-device "$DEVICE" 2> /dev/null)
+
+if [[ -n "$RESULT" ]]; then
+  notify-send -t 3000 "SongRec" "$RESULT"
+  wl-copy "$RESULT"
+else
+  notify-send -t 3000 "SongRec" "No song recognized"
+fi
