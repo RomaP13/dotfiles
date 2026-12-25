@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# Toggle sink output mute
+pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# Check new state
+IS_MUTED=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')
+
+# Show notification
+if [ "$IS_MUTED" = "yes" ]; then
+  notify-send -t 500 "Audio" "Output muted"
+else
+  notify-send -t 500 "Audio" "Output unmuted"
+fi
