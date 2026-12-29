@@ -13,8 +13,6 @@ yt-dlp --paths "$SAVE_DIR" \
   --cookies ~/.cookies/cookies.txt \
   --js-runtimes node \
   --merge-output-format mp4 \
-  --embed-thumbnail \
-  --embed-metadata \
   --format "bv*[height<=1440]+ba/b[height<=1440]" \
   "$url"
 
